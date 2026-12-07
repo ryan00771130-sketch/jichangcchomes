@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../site.config';
+
+const sections = [
+  {
+    title: '一、网络测速与流媒体带宽验证',
+    items: [
+      { name: 'Speedtest by Ookla', url: 'https://www.speedtest.net', desc: '单线程/多线程带宽与延迟基准测试。' },
+      { name: 'Fast.com', url: 'https://fast.com', desc: 'Netflix 官方提供，实测流媒体 4K 真实加载速度。' },
+      { name: 'Cloudflare Speed Test', url: 'https://speed.cloudflare.com', desc: '检测延迟、抖动与丢包率，判断晚高峰稳定性。' },
+      { name: 'LibreSpeed', url: 'https://librespeed.org', desc: '开源轻量测速，无广告干扰。' },
+    ],
+  },
+  {
+    title: '二、DNS 泄漏与 IP 风控纯净度检测',
+    items: [
+      { name: 'BrowserLeaks DNS', url: 'https://browserleaks.com/dns', desc: '排查本地 DNS 是否泄漏，防止流媒体地区识别失效。' },
+      { name: 'DNSLeakTest', url: 'https://www.dnsleaktest.com', desc: '标准与扩展双模式 DNS 泄漏扫描。' },
+      { name: 'IPLeak.net', url: 'https://ipleak.net', desc: '一站式检测 IPv4/IPv6、WebRTC 与 DNS 泄漏。' },
+      { name: 'Ping0.cc', url: 'https://ping0.cc', desc: '查看落地 IP 纯净度与风控值，判断 ChatGPT/Claude 可用性。' },
+      { name: 'IPinfo.io', url: 'https://ipinfo.io', desc: '查询 ASN 归属与代理标记状态。' },
+      { name: 'Whoer.net', url: 'https://whoer.net', desc: '综合检测匿名度、DNS、系统时区与语言匹配度。' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`工具：主流测速、DNS泄漏与IP风控自查工具集 - ${SITE_CONFIG.name}`}
+  description="机场CC评测社整理的权威测速与DNS/IP风控检测工具导航，涵盖Speedtest、Fast.com、BrowserLeaks、DNSLeakTest、Ping0等。"
+>
+  <main style="max-width:920px;margin:0 auto;padding:4.5rem 1.25rem 4rem;">
+    <nav aria-label="面包屑导航" style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+      <a href="/" style="color:var(--muted);">首页</a> › <span>工具</span>
+    </nav>
+
+    <header style="margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);">
+      <h1 style="font-size:1.85rem;font-weight:800;margin:0 0 0.6rem;">编辑部常用测速与 DNS 检测工具</h1>
+      <p style="color:var(--muted);margin:0;line-height:1.75;">
+        买完机场后，用以下权威工具验证真实带宽、DNS 泄漏与落地 IP 纯净度，轻松避开虚标与高风控节点。
+      </p>
+    </header>
+
+    {sections.map((sec) => (
+      <section style="margin-bottom:2.25rem;">
+        <h2 style="font-size:1.25rem;font-weight:700;margin:0 0 1rem;color:var(--accent);">{sec.title}</h2>
+        <div style="display:flex;flex-direction:column;gap:0.85rem;">
+          {sec.items.map((item) => (
+            <div style="padding-bottom:0.85rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:1.02rem;color:var(--text);">{item.name}</strong>
+                <p style="font-size:0.9rem;color:var(--muted);margin:0.2rem 0 0;">{item.desc}</p>
+              </div>
+              <a href={item.url} target="_blank" rel="noopener noreferrer" style="font-size:0.85rem;font-weight:600;color:var(--accent);">前往检测 ↗</a>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</BaseLayout>

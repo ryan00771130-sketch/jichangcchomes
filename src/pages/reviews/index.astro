@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../site.config';
+import { PROVIDERS } from '../../data/providers';
+import { JC_REVIEWS } from '../../data/pillar';
+
+const reviewMap = new Map(JC_REVIEWS.map((r) => [r.slug, r]));
+
+const tierMain = PROVIDERS.slice(0, 5);
+const tierUnlock = PROVIDERS.slice(5, 10);
+const tierBackup = PROVIDERS.slice(10, 15);
+
+const groups = [
+  { id: 'tier-main', title: '一、2027 稳健主力梯队', desc: '开业时间长、专线冗余充足、适合作为日常主力高频使用。', items: tierMain },
+  { id: 'tier-unlock', title: '二、流媒体与 AI 高解锁梯队', desc: '侧重 Netflix、Disney+ 与 ChatGPT/Claude 原生解锁与风控隔离。', items: tierUnlock },
+  { id: 'tier-backup', title: '三、低频备用不限时梯队', desc: '适合低频查资料、应急备用或按量付费用户，降低闲置成本。', items: tierBackup },
+];
+---
+
+<BaseLayout
+  title={`机场评测：2027年编辑部风险评估与梯队档案 - ${SITE_CONFIG.name}`}
+  description="机场CC评测社2027年编辑部长文档案：按稳健主力、流媒体与AI高解锁、低频备用不限时三大梯队深度拆解15家服务商，附横向避坑对比表。"
+>
+  <main style="max-width:1100px;margin:0 auto;padding:4.5rem 1.25rem 4rem;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:2.5rem;align-items:start;">
+    <aside style="position:sticky;top:5rem;font-size:0.88rem;line-height:1.9;">
+      <div style="font-weight:700;color:var(--text);margin-bottom:0.5rem;">编辑部梯队目录</div>
+      <nav style="display:flex;flex-direction:column;gap:0.35rem;border-left:1px solid var(--border);padding-left:0.85rem;">
+        <a href="#editorial-matrix" style="color:var(--muted);">编辑部横向对比表</a>
+        {groups.map((g) => (
+          <a href={`#${g.id}`} style="color:var(--muted);">{g.title}</a>
+        ))}
+      </nav>
+    </aside>
+
+    <div>
+      <nav aria-label="面包屑导航" style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+        <a href="/" style="color:var(--muted);">首页</a> › <span>机场评测</span>
+      </nav>
+
+      <header style="margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);">
+        <h1 style="font-size:1.9rem;font-weight:800;margin:0 0 0.6rem;letter-spacing:-0.02em;">2027 编辑部机场评测档案</h1>
+        <p style="color:var(--muted);margin:0;line-height:1.75;max-width:720px;">
+          不堆砌花哨参数，仅从运营稳定性、流媒体与 AI 风控表现、以及实际套餐避坑建议三个维度，对 15 家主流服务商进行独立归档与横向对比。
+        </p>
+      </header>
+
+      <!-- 编辑部横向对比总结表 -->
+      <section id="editorial-matrix" style="margin-bottom:2.5rem;">
+        <h2 style="font-size:1.25rem;font-weight:700;margin:0 0 0.85rem;">编辑部三大梯队横向对比总结</h2>
+        <div style="overflow-x:auto;border:1px solid var(--border);border-radius:10px;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.88rem;text-align:left;">
+            <thead>
+              <tr style="background:#FAF8F5;border-bottom:1px solid var(--border);color:var(--muted);">
+                <th style="padding:0.75rem 0.9rem;">梯队定位</th>
+                <th style="padding:0.75rem 0.9rem;">核心线路与价格带</th>
+                <th style="padding:0.75rem 0.9rem;">适用人群</th>
+                <th style="padding:0.75rem 0.9rem;">主要优势与潜在短板</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:0.75rem 0.9rem;font-weight:700;color:var(--accent);">稳健主力梯队</td>
+                <td style="padding:0.75rem 0.9rem;">IEPL 专线为主 · ¥15–25/月</td>
+                <td style="padding:0.75rem 0.9rem;">远程办公、重度 4K、AI 高频用户</td>
+                <td style="padding:0.75rem 0.9rem;">晚高峰极稳、不限设备；单月门槛略高于入门机场</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:0.75rem 0.9rem;font-weight:700;">流媒体与 AI 高解锁</td>
+                <td style="padding:0.75rem 0.9rem;">IPLC/BGP 混合 · ¥10–30/月</td>
+                <td style="padding:0.75rem 0.9rem;">Netflix/Disney+ 追剧、Claude 用户</td>
+                <td style="padding:0.75rem 0.9rem;">落地 IP 干净度高；部分高倍率解锁节点消耗流量较快</td>
+              </tr>
+              <tr>
+                <td style="padding:0.75rem 0.9rem;font-weight:700;">低频备用不限时</td>
+                <td style="padding:0.75rem 0.9rem;">BGP/按量包 · ¥6–12/月或一次性</td>
+                <td style="padding:0.75rem 0.9rem;">低频查资料、主力机场备用防失联</td>
+                <td style="padding:0.75rem 0.9rem;">闲置不浪费、入手门槛极低；晚高峰峰值带宽相对有限</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {groups.map((group) => (
+        <section id={group.id} style="margin-bottom:3rem;">
+          <h2 style="font-size:1.35rem;font-weight:700;margin:0 0 0.4rem;color:var(--accent);">{group.title}</h2>
+          <p style="font-size:0.92rem;color:var(--muted);margin:0 0 1.5rem;">{group.desc}</p>
+
+          {group.items.map((p) => {
+            const rev = reviewMap.get(p.slug);
+            const priceText = p.monthlyPrice ? `¥${p.monthlyPrice}/月起` : (p.annualPrice || '按量计费');
+            return (
+              <article style="padding:1.35rem 0;border-top:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+                  <h3 style="font-size:1.18rem;margin:0;font-weight:700;">#{p.rank} {p.name}</h3>
+                  <span style="font-size:0.85rem;color:var(--muted);">
+                    {p.lineType} · {priceText} {p.annualPrice ? `· ${p.annualPrice}` : ''} {p.promo ? `· 优惠码 ${p.promo}` : ''}
+                  </span>
+                </div>
+
+                {rev ? (
+                  <div style="font-size:0.93rem;line-height:1.78;color:var(--text);">
+                    <p style="margin:0 0 0.55rem;">{rev.s1}</p>
+                    <p style="margin:0 0 0.55rem;">{rev.s2}</p>
+                    <p style="margin:0 0 0.85rem;">{rev.s3}</p>
+                  </div>
+                ) : (
+                  <p style="font-size:0.93rem;line-height:1.75;color:var(--muted);margin:0 0 0.75rem;">
+                    {p.summary}
+                  </p>
+                )}
+
+                <div style="display:flex;gap:1.1rem;font-size:0.88rem;">
+                  <a href={`/go/p-${p.rank}/`} style="color:var(--accent);font-weight:600;">前往官网 →</a>
+                  <a href={`/articles/${p.slug}-review-cc-2027/`} style="color:var(--muted);">阅读完整独立评测</a>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

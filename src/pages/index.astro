@@ -1,0 +1,158 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../site.config';
+import { JC_REVIEWS } from '../data/pillar';
+
+const allPosts = await getCollection('posts');
+const sxPost = allPosts.find((p) => p.id.startsWith('shenxing-jiasu'));
+const otherPosts = allPosts.filter((p) => !p.id.startsWith('shenxing-jiasu')).slice(0, 5);
+const featuredPosts = sxPost ? [sxPost, ...otherPosts] : allPosts.slice(0, 6);
+---
+
+<BaseLayout title={SITE_CONFIG.title} description={SITE_CONFIG.description}>
+  <div style="display:grid;grid-template-columns:210px 1fr;gap:3rem;align-items:start;">
+    <aside style="position:sticky;top:2rem;padding-right:1rem;border-right:1px solid var(--border);">
+      <div style="font-size:0.78rem;color:var(--muted);font-weight:600;margin-bottom:0.75rem;">章节导航</div>
+      <nav id="jc-toc" style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.88rem;">
+        <a href="#sec-preface">编辑部卷首语</a>
+        <a href="#sec-top">神行加速与 15 家速览</a>
+        <a href="#sec-pitfalls">2027 买机场避坑指南</a>
+        <a href="#sec-deep">15 家逐一深度评测</a>
+        <a href="#sec-qa">三端防封与订阅问答</a>
+        <a href="#sec-posts">精选避坑评测</a>
+      </nav>
+    </aside>
+
+    <main style="min-width:0;max-width:760px;">
+      <section id="sec-preface" style="margin-bottom:2.5rem;">
+        <h1 style="margin:0 0 0.85rem;font-size:2rem;font-weight:800;letter-spacing:-0.02em;">{SITE_CONFIG.title}</h1>
+        <p style="color:var(--muted);">
+          在 2027 年的机场市场中，宣传话术越来越同质化，几乎每家都标榜“全专线”“不限速”“解锁全流媒体”。机场CC评测社从消费者真实购买与长期使用的视角出发，把关注点放在三个最容易踩坑的环节：第一是开业背景与运维稳定性，第二是流媒体与 AI 工具的真实风控表现，第三是付费周期与资金安全边界。
+        </p>
+        <blockquote style="margin:1.25rem 0;padding:0.85rem 1.25rem;border-left:3px solid var(--accent);background:#FFFBEB;color:var(--text);font-size:0.95rem;">
+          <strong>核心筛选结论：</strong>任何新接触的服务商，前三个月一律坚持按月付费；优先选择不限制设备数、明确标注节点倍率、且支持支付宝/微信/USDT 常规结算的 IEPL/IPLC 专线服务商，切勿被“超低价永久年付”诱导。
+        </blockquote>
+      </section>
+
+      <section id="sec-top" style="margin-bottom:2.75rem;">
+        <h2 style="font-size:1.35rem;margin:0 0 1rem;">1. 首推「神行加速」与 15 家速览清单</h2>
+        <div style="border-top:2px solid var(--accent);border-bottom:1px solid var(--border);padding:1.25rem 0;margin-bottom:1.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.6rem;">
+            <div>
+              <span style="font-size:0.75rem;background:#FEF3C7;color:#92400E;padding:0.15rem 0.55rem;border-radius:999px;font-weight:600;">综合首选</span>
+              <strong style="font-size:1.15rem;margin-left:0.5rem;">神行加速（2025年9月开业 · IEPL 专线）</strong>
+            </div>
+            <a href="/go/p-1" rel="nofollow sponsored noopener noreferrer" target="_blank" style="background:var(--accent);color:#fff;padding:0.5rem 1.1rem;border-radius:999px;font-size:0.86rem;font-weight:600;">直达官网 →</a>
+          </div>
+          <p style="font-size:0.9rem;color:var(--muted);margin:0 0 0.75rem;">VLESS 协议 · 不限设备 · 支付宝/微信/USDT · iOS 识别码 sxjs</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="font-size:0.8rem;border:1px solid var(--border);padding:0.15rem 0.6rem;border-radius:999px;">年付特惠 ¥96/年</span>
+            <span style="font-size:0.8rem;border:1px solid var(--border);padding:0.15rem 0.6rem;border-radius:999px;">性价比包 ¥19.88/月</span>
+            <span style="font-size:0.8rem;border:1px solid var(--border);padding:0.15rem 0.6rem;border-radius:999px;">不限时小包 ¥99</span>
+            <button type="button" onclick="navigator.clipboard?.writeText('sx0077');this.textContent='已复制 sx0077';" style="font-size:0.8rem;border:1px solid var(--accent);background:#FFFBEB;color:var(--accent);padding:0.15rem 0.65rem;border-radius:999px;cursor:pointer;">复制 8 折券 sx0077</button>
+          </div>
+        </div>
+        {JC_REVIEWS.map((p) => (
+          <div style="border-bottom:1px solid var(--border);padding:0.7rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:0.92rem;">
+            <div>
+              <a href={`#jc-${p.slug}`} style="font-weight:600;">#{p.rank} {p.name}</a>
+              <span style="color:var(--muted);margin-left:0.5rem;">{p.line} · {p.monthly}</span>
+              {p.promo && <span style="font-size:0.76rem;background:#FEF3C7;color:#92400E;padding:0.1rem 0.4rem;border-radius:999px;margin-left:0.4rem;">券 {p.promo}</span>}
+            </div>
+            <a href={`/go/p-${p.rank}`} rel="nofollow sponsored noopener noreferrer" target="_blank" style="color:var(--accent);font-size:0.85rem;font-weight:500;">官网 →</a>
+          </div>
+        ))}
+      </section>
+
+      <section id="sec-pitfalls" style="margin-bottom:2.75rem;">
+        <h2 style="font-size:1.35rem;margin:0 0 0.85rem;">2. 2027 买机场避坑指南：识别超售、虚标专线与跑路前兆</h2>
+        <p>第一类常见陷阱是「虚标专线」。部分低价机场在宣传页写着 IPLC/IEPL，实际底层只是普通的公网中转甚至海外直连 VPS。辨别方法很简单：在晚高峰 21:00 打开路由追踪或测速，如果延迟抖动超过 100ms 且频繁丢包，基本可以判定为非纯专线。</p>
+        <p>第二类陷阱是「隐性高倍率与设备限制」。有些套餐看似每月给 500GB 流量，但主力节点全部标注 3x 或 5x 倍率，实际可用流量不到 100GB；还有些商家限制同时在线 IP 数，手机与电脑同时开启就会触发封号。</p>
+        <p>第三类则是「跑路前兆」。当一家机场连续两周以上大面积节点超时、工单长期无人回复、官网突然推出极低折扣的“终身无限流量”大促，或者官方交流群突然全员禁言时，务必立即停止续费并提前迁移至备用服务商。</p>
+      </section>
+
+      <section id="sec-deep" style="margin-bottom:3rem;">
+        <h2 style="font-size:1.35rem;margin:0 0 1.25rem;">3. 15 家服务商逐一深度评测</h2>
+        {JC_REVIEWS.map((p) => (
+          <article id={`jc-${p.slug}`} style="padding:1.5rem 0;border-bottom:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.6rem;">
+              <h3 style="margin:0;font-size:1.2rem;">#{p.rank} {p.name}</h3>
+              <span style="font-size:0.82rem;color:var(--accent);font-weight:600;">{p.line} · {p.monthly}</span>
+            </div>
+            {p.rank === 1 && (
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+                <span style="font-size:0.78rem;border:1px solid var(--border);padding:0.15rem 0.55rem;border-radius:999px;">年付 ¥96/年</span>
+                <span style="font-size:0.78rem;border:1px solid var(--border);padding:0.15rem 0.55rem;border-radius:999px;">月付 ¥19.88 起</span>
+                <button type="button" onclick="navigator.clipboard?.writeText('sx0077');this.textContent='已复制 sx0077';" style="font-size:0.78rem;border:1px solid var(--accent);background:#FFFBEB;color:var(--accent);padding:0.15rem 0.6rem;border-radius:999px;cursor:pointer;">复制优惠券 sx0077</button>
+              </div>
+            )}
+            <p style="margin:0 0 0.65rem;">{p.s1}</p>
+            <p style="margin:0 0 0.65rem;">{p.s2}</p>
+            <p style="margin:0 0 0.9rem;color:var(--muted);">{p.s3}</p>
+            <div style="display:flex;gap:1rem;font-size:0.88rem;font-weight:600;">
+              <a href={`/go/p-${p.rank}`} rel="nofollow sponsored noopener noreferrer" target="_blank" style="color:var(--accent);">前往 {p.name} 官网 →</a>
+              <a href={`/articles/${p.slug}-review-cc-2027/`} style="color:var(--muted);">阅读独立评测</a>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section id="sec-qa" style="margin-bottom:2.5rem;">
+        <h2 style="font-size:1.35rem;margin:0 0 0.85rem;">4. 苹果 iOS / 安卓 / 桌面端防封号与订阅使用问答</h2>
+        <h3 style="font-size:1.05rem;">为什么不要使用网上免费分享的海外 Apple ID？</h3>
+        <p style="color:var(--muted);">登录他人共享的 Apple ID 下载 Shadowrocket 极易导致设备被远程锁定并被勒索解锁费用。建议自己注册美区或港区账号购买，安全可控。</p>
+        <h3 style="font-size:1.05rem;">使用 ChatGPT 和 Claude 怎么避免账号被封？</h3>
+        <p style="color:var(--muted);">避免使用高风险的免费公益节点，在客户端中为 OpenAI 与 Anthropic 域名单独绑定新加坡或日本固定节点，不要开启自动测速频繁切换出口 IP。</p>
+        <h3 style="font-size:1.05rem;">订阅链接泄露了怎么办？</h3>
+        <p style="color:var(--muted);">如果怀疑订阅链接被他人盗用，请立即登录机场官网后台点击「重置订阅链接」，旧链接会立刻失效。</p>
+        <h3 style="font-size:1.05rem;">为什么不建议一次性购买三年或永久套餐？</h3>
+        <p style="color:var(--muted);">科学上网属于典型的动态网络服务，上游专线带宽成本高昂且受国际路由政策影响较大。任何承诺「永久免费」或「一次买断终身使用」的服务在商业逻辑上都无法长期维持收支平衡。对于新用户而言，最稳妥的策略是先月付试用 1-2 个月，确认晚高峰稳定性、客服响应速度与流媒体解锁表现符合预期后，再考虑季付或年付以降低单月均摊成本。</p>
+        <h3 style="font-size:1.05rem;">机场官网打不开了是不是就代表跑路了？</h3>
+        <p style="color:var(--muted);">不一定。很多运营多年的正规机场主域名会定期遭遇本地 DNS 污染或防火墙阻断，因此官网打不开时，先检查自己的节点是否还能正常连接。如果节点依然可用，说明机场只是主域名被墙，可以通过官方 Telegram 频道、邮件通知或挂着代理访问备用发布页获取最新域名；只有当所有节点全部失联、官方群组全员禁言或解散、且工单连续多日无人回复时，才属于实质性跑路。</p>
+        <h3 style="font-size:1.05rem;">如何安全地保存和迁移自己的机场订阅与节点配置？</h3>
+        <p style="color:var(--muted);">建议将常用机场的官方发布页链接、注册邮箱以及订阅地址保存在本地加密密码管理器中（例如 Bitwarden 或 1Password），不要直接把订阅链接发在微信、QQ 等社交软件的聊天框里，也不要随意上传到公开的在线订阅转换网站。如果确实需要把 SS/Trojan 节点转换成 Clash 配置文件，优先使用客户端内置的本地解析功能，或者使用自己私有部署的转换后端，避免节点信息被第三方平台缓存和盗刷流量。</p>
+        <h3 style="font-size:1.05rem;">遇到节点突然全部超时，应该按什么顺序排查？</h3>
+        <p style="color:var(--muted);">第一步先检查本地电脑或手机的系统时间是否与网络时间同步（误差超过 60 秒会导致 TLS 握手直接失败）；第二步检查客户端是否误开启了系统代理冲突软件（如浏览器扩展插件、公司内网 VPN 或加速器）；第三步尝试在客户端内手动点击「更新订阅」，因为机场可能刚刚更换了中转入口 IP；如果更新订阅失败或更新后依然全红，再挂上备用机场访问官网查看公告或提交工单。</p>
+        <h3 style="font-size:1.05rem;">为什么有些机场宣传「原生 IP 解锁」，实际却看不了 Netflix？</h3>
+        <p style="color:var(--muted);">流媒体平台的风控数据库每天都在动态更新。部分中小机场所谓的「原生 IP」其实只是租用了普通机房的广播 IP，初期可以解锁 Netflix 非自制剧，但一旦该 IP 段被大量用户共享访问，就会在几周内被 Netflix 标记为代理 IP 从而降级为仅看自制剧。真正稳定的流媒体解锁需要服务商持续维护干净的住宅或商宽落地出口，并配备自动检测与切换机制。</p>
+        <h3 style="font-size:1.05rem;">在公共 Wi-Fi 或酒店网络下使用机场安全吗？</h3>
+        <p style="color:var(--muted);">在酒店、机场或咖啡馆的公共 Wi-Fi 下，本地局域网可能存在 ARP 欺骗或流量嗅探风险。使用支持 TLS 加密的 Trojan、VLESS 或 Shadowsocks AEAD 协议机场，可以将您设备到落地服务器之间的全部数据加密传输，有效防止公共网络中的中间人窃听。但同时也要注意，切勿在未开启代理的情况下直接访问未加密的 HTTP 网站，并确保客户端已开启「禁止局域网连接」以外的必要安全规则。</p>
+        <h3 style="font-size:1.05rem;">新用户注册机场时，为什么建议使用一次性或专用邮箱？</h3>
+        <p style="color:var(--muted);">为了保护个人隐私并防止不同平台之间的数据关联，建议不要使用绑定了银行卡、支付宝或实名信息的常用主邮箱去注册机场账号。您可以专门申请一个独立的海外邮箱（如 ProtonMail、Gmail 或 Outlook 小号）用于接收机场的续费提醒与备用域名通知，同时为每个机场设置完全独立的强密码，避免因个别小站数据库泄露而产生连带风险。</p>
+        <h3 style="font-size:1.05rem;">为什么部分低价机场在晚高峰会突然限制单线程下载速度？</h3>
+        <p style="color:var(--muted);">为了防止少数重度下载用户占满整台落地服务器的出口带宽，许多低价机场会在后台配置单连接限速策略（例如单线程限制在 20-50Mbps）。这种限制在日常刷网页和看 1080P 视频时几乎没有感知，但在下载大型文件或拖动 4K 视频进度条时就会暴露无遗。如果您对高并发与单线程吞吐有硬性要求，建议选择神行加速这类带宽冗余充足的 IEPL 专线服务商。</p>
+      </section>
+
+      <section id="sec-posts">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.75rem;">
+          <h2 style="font-size:1.25rem;margin:0;">5. 精选避坑与解锁评测</h2>
+          <a href="/reviews/" style="color:var(--accent);font-size:0.88rem;">全部评测 →</a>
+        </div>
+        {featuredPosts.map((post) => (
+          <article style="padding:0.85rem 0;border-bottom:1px solid var(--border);">
+            <h3 style="margin:0 0 0.25rem;font-size:1.05rem;"><a href={`/articles/${post.id}/`}>{post.data.title}</a></h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--muted);">{post.data.description}</p>
+          </article>
+        ))}
+      </section>
+    </main>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const links = Array.from(document.querySelectorAll('#jc-toc a'));
+      const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      window.addEventListener('scroll', () => {
+        let cur = secs[0];
+        for (const s of secs) {
+          if (s.getBoundingClientRect().top <= 120) cur = s;
+        }
+        links.forEach((a) => {
+          a.style.color = a.getAttribute('href') === '#' + cur?.id ? 'var(--accent)' : 'var(--muted)';
+          a.style.fontWeight = a.getAttribute('href') === '#' + cur?.id ? '600' : '400';
+        });
+      }, { passive: true });
+    })();
+  </script>
+</BaseLayout>

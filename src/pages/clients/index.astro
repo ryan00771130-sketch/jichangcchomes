@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../site.config';
+
+const clients = [
+  { name: 'Clash Verge Rev', slug: 'clash-verge-rev-jichangcc-2027', platform: 'Windows / macOS / Linux', dl: 'https://github.com/clash-verge-rev/clash-verge-rev/releases', desc: '开源免费的桌面端主力，内置 Mihomo 内核，支持规则分流与本地解析，杜绝第三方订阅转换泄露风险。' },
+  { name: 'Shadowrocket（小火箭）', slug: 'shadowrocket-jichangcc-2027', platform: 'iOS / iPadOS / macOS', dl: 'https://apps.apple.com/us/app/shadowrocket/id932747118', desc: 'iOS 端性价比之选，务必使用自备美区/港区 Apple ID 正版购买，切勿登录共享账号以防锁机。' },
+  { name: 'Clash Meta for Android', slug: 'clash-meta-android-jichangcc-2027', platform: 'Android / TV', dl: 'https://github.com/MetaCubeX/ClashMetaForAndroid/releases', desc: '安卓端首选开源客户端，支持全协议与分应用代理，注意在系统电池设置中设为无限制。' },
+  { name: 'Mihomo Party', slug: 'mihomo-party-jichangcc-2027', platform: 'Windows / macOS / Linux', dl: 'https://github.com/mihomo-party-org/mihomo-party/releases', desc: '适合需要可视化覆写规则与 AI 防风控策略组隔离的桌面端进阶用户。' },
+  { name: 'v2rayN', slug: 'v2rayn-jichangcc-2027', platform: 'Windows / Linux', dl: 'https://github.com/2dust/v2rayN/releases', desc: '老牌开源轻量客户端，支持 Xray 与 sing-box 内核，适合快速切换备用节点。' },
+  { name: 'Stash / Quantumult X', slug: 'stash-jichangcc-2027', platform: 'iOS / iPadOS / macOS', dl: 'https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349', desc: '支持精细化分流与脚本重写，适合对 ChatGPT/Netflix 风控隔离有高要求的 iOS 用户。' },
+];
+---
+
+<BaseLayout
+  title={`教程：2027主流客户端安全下载与防封号长文指南 - ${SITE_CONFIG.name}`}
+  description="机场CC评测社编辑部整理的6大主流客户端独立长文教程，含官方正版下载外链与防锁机、AI防风控实操。"
+>
+  <main style="max-width:960px;margin:0 auto;padding:4.5rem 1.25rem 4rem;">
+    <nav aria-label="面包屑导航" style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+      <a href="/" style="color:var(--muted);">首页</a> › <span>教程</span>
+    </nav>
+
+    <header style="margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);">
+      <h1 style="font-size:1.85rem;font-weight:800;margin:0 0 0.6rem;">2027 主流客户端安全下载与独立教程</h1>
+      <p style="color:var(--muted);margin:0;line-height:1.75;">
+        编辑部为每款主流客户端撰写了独立的长文安全指南，并附上官方 GitHub Releases 与 App Store 正版下载外链。
+      </p>
+    </header>
+
+    <section style="display:flex;flex-direction:column;gap:1.25rem;">
+      {clients.map((c) => (
+        <article style="padding-bottom:1.25rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+          <div style="flex:1;min-width:260px;">
+            <h2 style="font-size:1.18rem;margin:0 0 0.35rem;color:var(--accent);">{c.name} <span style="font-size:0.82rem;color:var(--muted);font-weight:400;">({c.platform})</span></h2>
+            <p style="font-size:0.92rem;color:var(--muted);line-height:1.7;margin:0;">{c.desc}</p>
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <a href={`/articles/${c.slug}/`} style="font-size:0.86rem;font-weight:600;color:var(--accent);">阅读独立教程 →</a>
+            <a href={c.dl} target="_blank" rel="noopener noreferrer" style="font-size:0.84rem;color:var(--text);padding:0.35rem 0.75rem;border:1px solid var(--border);border-radius:6px;">官方下载 ↗</a>
+          </div>
+        </article>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

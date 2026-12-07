@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} keywords={post.data.keywords} pubDate={post.data.pubDate} updatedDate={post.data.updatedDate} isArticle={true}>
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:3rem;align-items:start;">
+    <aside style="position:sticky;top:2rem;border-right:1px solid var(--border);padding-right:1rem;font-size:0.88rem;line-height:2;">
+      <a href="/" style="color:var(--accent);font-weight:600;display:block;margin-bottom:0.5rem;">← 返回首页</a>
+      <a href="/reviews/" style="display:block;color:var(--muted);">全部 15 家评测</a>
+      <a href="/compare/" style="display:block;color:var(--muted);">规格对比总表</a>
+    </aside>
+    <article>
+      <div style="font-size:0.8rem;color:var(--accent);font-weight:600;margin-bottom:0.35rem;">{SITE_CONFIG.categories[post.data.category]}</div>
+      <h1 style="margin:0 0 0.5rem;font-size:1.85rem;">{post.data.title}</h1>
+      <p style="font-size:0.85rem;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:1.5rem;">
+        {SITE_CONFIG.author.name} · {post.data.pubDate.toISOString().slice(0, 10)}
+      </p>
+      <Content />
+    </article>
+  </div>
+</BaseLayout>
